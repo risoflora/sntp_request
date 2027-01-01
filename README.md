@@ -45,6 +45,8 @@ requesting the time. Zero is invalid.
 The timeout set by `set_timeout` applies to each attempt. After a timeout,
 the client waits 15 seconds before the first retry, doubling the wait up to
 one hour ([SNTP best practices](https://www.rfc-editor.org/rfc/rfc4330#section-10)).
+After a receive timeout, the next request uses a new UDP port to avoid
+accepting a late reply from the previous attempt.
 Replies, including invalid packets and kiss-of-death responses, stop the loop.
 
 ## Contributions
