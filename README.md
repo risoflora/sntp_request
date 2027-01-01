@@ -36,6 +36,17 @@ fn main() {
 }
 ```
 
+## Retry on timeout
+
+Requests make one attempt by default. To allow up to three attempts in total
+for each raw or Unix time request, call `sntp.set_attempts(3)?;` before
+requesting the time. Zero is invalid.
+
+The timeout set by `set_timeout` applies to each attempt. After a timeout,
+the client waits 15 seconds before the first retry, doubling the wait up to
+one hour ([SNTP best practices](https://www.rfc-editor.org/rfc/rfc4330#section-10)).
+Replies, including invalid packets and kiss-of-death responses, stop the loop.
+
 ## Contributions
 
 Pull Requests are welcome! =)
